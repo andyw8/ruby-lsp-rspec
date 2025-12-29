@@ -7,6 +7,7 @@ require "ruby_lsp/internal"
 require_relative "code_lens"
 require_relative "document_symbol"
 require_relative "definition"
+require_relative "hover"
 require_relative "indexing_enhancement"
 require_relative "test_discovery"
 require_relative "spec_style_patch"
@@ -147,6 +148,17 @@ module RubyLsp
         Definition.new(
           response_builder,
           uri,
+          node_context,
+          @index, #: as !nil
+          dispatcher,
+        )
+      end
+
+      # @override
+      #: (ResponseBuilders::Hover, NodeContext, Prism::Dispatcher) -> void
+      def create_hover_listener(response_builder, node_context, dispatcher)
+        Hover.new(
+          response_builder,
           node_context,
           @index, #: as !nil
           dispatcher,
