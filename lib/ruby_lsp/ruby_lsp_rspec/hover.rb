@@ -87,7 +87,7 @@ module RubyLsp
 
         # Create clickable link to definition location
         loc = entry.location
-        definition_link = "[Go to definition](#{entry.file_path}##{loc.start_line})"
+        definition_link = "[Go to definition](#{entry.uri}#L#{loc.start_line})"
         @response_builder.push(definition_link, category: :links)
       end
     end
